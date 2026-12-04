@@ -62,3 +62,7 @@ html.io .rv.in{opacity:1;transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html.io .rv{opacity:1;transform:none}
 }
+
+/* Anton: kvačice na Č/Ć/Ž/Š sežu ~0,25em iznad velikih slova. Uz zadani
+   line-height .92 udaraju u redak iznad ili u natpis iznad naslova. */
+h2.disp,h3.disp{line-height:1.14;padding-top:.1em}
