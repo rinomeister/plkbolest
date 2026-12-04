@@ -28,6 +28,24 @@ Za lokalni test s formom: `npm run build` pa `php -S 127.0.0.1:4321 -t dist`. Lo
 - Zaštita od spama: skriveno honeypot polje, odbija se slanje u manje od 2,5 s, i najviše 5 prijava na sat s jedne IP adrese.
 - Ako poruke završavaju u spamu ili ne stižu, u cPanelu napravi pretinac `noreply@<domena>` i uključi SPF i DKIM (Email Deliverability). Druga je mogućnost zamijeniti `mail()` s PHPMailer + SMTP.
 
+## Objava na VPS (Coolify / Dokploy, Docker)
+
+`Dockerfile` gradi stranicu i poslužuje je preko Apache + PHP. `.htaccess` i `prijava.php` rade kao na cPanelu.
+
+- **Build pack:** Dockerfile. **Port:** 80. **Base directory:** `/`.
+- HTTPS i certifikat rješava proxy panela (Traefik/Caddy). Preusmjeravanja u kontejneru već idu na `https://`.
+- Forma šalje preko SMTP-a (`msmtp`). U panelu postavi varijable okruženja:
+
+| Varijabla | Primjer |
+|---|---|
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` (STARTTLS; port 465 nije podržan) |
+| `SMTP_USER` | `bolestklub@gmail.com` |
+| `SMTP_PASS` | Gmail *App Password* (traži uključenu dvofaktorsku autentifikaciju) |
+| `MAIL_FROM` | adresa pošiljatelja; zadano `SMTP_USER` |
+
+Bez `SMTP_HOST` stranica radi, ali forma vraća grešku s linkom za izravan e-mail. Lokalni test: `docker build -t plkbolest . && docker run -p 8080:80 plkbolest`.
+
 ## Podaci
 
 - `data/lifters.json` sadrži sve rezultate. Statistika na naslovnici, "Zadnje natjecanje" i cijeli `/dizaci` računaju se iz te datoteke pri buildu.
