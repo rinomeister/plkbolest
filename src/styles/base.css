@@ -8,7 +8,8 @@
   color-scheme:dark;
 }
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{overflow-x:hidden;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
 img,video,svg{max-width:100%}
 a{color:var(--text);text-decoration:none}

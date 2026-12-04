@@ -39,7 +39,7 @@
 
 .prof{margin-top:18px;border-radius:24px;background:var(--surface-1);border:1px solid var(--line-1);padding:22px 18px;animation:fade .6s both}
 .p-head{display:flex;flex-direction:column;gap:16px}
-.p-name{font-size:52px;margin:6px 0 0}
+.p-name{font-size:52px;margin:6px 0 0;padding-top:.14em}
 .p-name em{font-style:normal;color:var(--red)}
 .p-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;align-self:flex-start;transition:transform .2s;white-space:nowrap}
 .p-link:hover{transform:translateY(-2px);color:var(--bg)}
