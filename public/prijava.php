@@ -101,7 +101,7 @@ if (count($hits) >= RATE_LIMIT) {
 }
 
 $host = preg_replace('/^www\./i', '', preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['SERVER_NAME'] ?? 'localhost'));
-$from = 'noreply@' . ($host ?: 'localhost');
+$from = getenv('MAIL_FROM') ?: getenv('SMTP_USER') ?: ('noreply@' . ($host ?: 'localhost'));
 
 $subject = 'Nova prijava za učlanjenje: ' . $ime;
 $body = "Nova prijava s web stranice PLK Bolest\n"
