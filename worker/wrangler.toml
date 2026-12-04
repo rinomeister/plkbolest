@@ -1,0 +1,24 @@
+# Cloudflare Worker za formu "Učlani se" (zamjena za PHP mail/SMTP).
+name = "plkbolest-prijava"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Worker preuzima samo ovu adresu; ostatak stranice ide na VPS.
+routes = [
+  { pattern = "plkbolest.hr/prijava.php", zone_name = "plkbolest.hr" },
+  { pattern = "www.plkbolest.hr/prijava.php", zone_name = "plkbolest.hr" },
+]
+
+[vars]
+FROM_EMAIL = "prijava@plkbolest.hr"
+
+# Slanje je dopušteno samo na adresu potvrđenu u Email Routingu.
+[[send_email]]
+name = "MAIL"
+destination_address = "bolestklub@gmail.com"
+
+# Najviše 3 prijave u minuti s jedne IP adrese.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

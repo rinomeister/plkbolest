@@ -46,6 +46,14 @@ Za lokalni test s formom: `npm run build` pa `php -S 127.0.0.1:4321 -t dist`. Lo
 
 Bez `SMTP_HOST` stranica radi, ali forma vraća grešku s linkom za izravan e-mail. Lokalni test: `docker build -t plkbolest . && docker run -p 8080:80 plkbolest`.
 
+### Forma preko Cloudflarea (bez SMTP lozinke)
+
+[worker/](worker/) je Cloudflare Worker koji na ruti `plkbolest.hr/prijava.php` prima formu i šalje e-mail kroz Cloudflare Email Routing. Kad je on aktivan, `SMTP_*` varijable nisu potrebne.
+
+1. Domena je na Cloudflareu, a DNS zapis za `plkbolest.hr` (i `www`) je proxied (narančasti oblak). Postavi SSL/TLS na **Full (strict)**.
+2. Uključi **Email** → **Email Routing** i dodaj destination address `bolestklub@gmail.com`. Potvrdi je preko linka koji stigne na Gmail.
+3. `cd worker && npm install && npx wrangler login && npx wrangler deploy`
+
 ## Podaci
 
 - `data/lifters.json` sadrži sve rezultate. Statistika na naslovnici, "Zadnje natjecanje" i cijeli `/dizaci` računaju se iz te datoteke pri buildu.

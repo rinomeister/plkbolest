@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 data/cache/
+
+# Cloudflare Worker
+worker/node_modules
+worker/.wrangler
