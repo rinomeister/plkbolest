@@ -1,0 +1,7 @@
+{
+  "_readme": "Ručne dopune koje OpenIPF nema. `dates`: krajnji datum višednevnog natjecanja po datumu početka (prikazuje se u 'Zadnje natjecanje'). `names`: službeni OpenIPF MeetName -> naziv za prikaz (prazno = koristi službeni naziv).",
+  "dates": {
+    "2026-11-06": { "endDate": "2026-11-08" }
+  },
+  "names": {}
+}

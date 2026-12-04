@@ -1,0 +1,353 @@
+---
+import { Image, Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import { loadClub, sortLifters, teamMeta, homeStats, latestCompetition } from '../lib/club';
+import { f, dRange } from '../lib/format';
+
+import logo from '../assets/logo/bolest-logo-transparent.png';
+import poster from '../assets/video/hero-poster.jpg';
+import imgA1 from '../assets/img/700A2727.jpg';
+import imgA2 from '../assets/img/700A2732.jpg';
+import imgRes from '../assets/img/DR4_7155.jpg';
+import g1 from '../assets/img/700A2685.jpg';
+import g2 from '../assets/img/700A2701.jpg';
+import g3 from '../assets/img/DR4_7084.jpg';
+import g4 from '../assets/img/DR4_7807.jpg';
+import g5 from '../assets/img/700A2702.jpg';
+import g6 from '../assets/img/DR4_8111.jpg';
+import g7 from '../assets/img/DR4_7299.jpg';
+import g8 from '../assets/img/700A2727.jpg';
+import g9 from '../assets/img/DR4_7445.jpg';
+import g10 from '../assets/img/700A2732.jpg';
+
+const portraits = import.meta.glob<{ default: ImageMetadata }>('../assets/lifters/*.{jpg,jpeg,png,webp}', { eager: true });
+const portraitFor = (file: string | null) => {
+  if (!file) return undefined;
+  const hit = Object.entries(portraits).find(([k]) => k.endsWith('/' + file));
+  return hit?.[1].default;
+};
+
+const data = loadClub();
+const stats = homeStats(data);
+const team = sortLifters(data.lifters, 'total');
+const latest = latestCompetition(data);
+const [bestInt, bestDec] = f(stats.bestTotal).split(',');
+
+const gallery: [ImageMetadata, string, boolean][] = [
+  [g1, 'Čučanj na državnom prvenstvu', false],
+  [g2, 'Čučanj, crno-bijelo', true],
+  [g3, 'Čučanj uz pomoćnike na platformi', false],
+  [g4, 'Rino Čala prije nastupa', false],
+  [g5, 'Duboki čučanj', false],
+  [g6, 'Ekipa uz platformu', false],
+  [g7, 'Potisak s klupe', false],
+  [g8, 'Čekanje na nastup', true],
+  [g9, 'Mrtvo dizanje', false],
+  [g10, 'Priprema za čučanj', false],
+];
+
+const posterImg = await getImage({ src: poster, width: 720, format: 'webp', quality: 72 });
+const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const galSizes = '(min-width: 720px) 510px, 390px';
+---
+<Base
+  title="PLK Bolest — Powerlifting klub iz Splita"
+  description="Powerlifting klub Bolest iz Splita: natjecateljski klub koji nastupa na kupovima i prvenstvima pod HPLS-om po pravilima IPF-a. Upoznaj dizače, rezultate i učlani se."
+  path="/"
+>
+<Fragment slot="head">
+  <link rel="preload" as="image" href={posterImg.src} fetchpriority="high">
+</Fragment>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#vrh" class="brand" aria-label="PLK Bolest — naslovnica">
+      <Image src={logo} alt="" width={84} format="webp" loading="eager" />
+      <span class="disp">Bolest</span>
+    </a>
+    <nav class="nav-links" aria-label="Glavna navigacija">
+      <a href="#klub">Klub</a>
+      <a href="/dizaci/">Dizači</a>
+      <a href="#rezultati">Rezultati</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-r">
+      <a href="#uclani-se" class="btn btn-red nav-cta">Učlani se</a>
+      <button class="burger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="mob-nav">
+        <svg class="i-m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg class="i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mob" id="mob-nav" aria-label="Mobilna navigacija" hidden>
+    <a href="#klub">Klub</a>
+    <a href="/dizaci/">Dizači</a>
+    <a href="#rezultati">Rezultati</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#uclani-se" class="btn btn-red">Učlani se</a>
+  </nav>
+</header>
+
+<main id="sadrzaj">
+<section class="hero" id="vrh">
+  <div class="ghost-word" aria-hidden="true">Bolest · Bolest · Bolest</div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="kick">Powerlifting klub · Split</div>
+      <h1 class="disp h1"><span><i>Snaga je</i></span><span><i>zarazna<em>.</em></i></span></h1>
+      <p class="hero-p">Natjecateljski powerlifting klub iz Splita. Okupljamo dizače koji žele na platformu — čučanj, potisak s klupe i mrtvo dizanje po pravilima IPF-a, od prvog kupa do državnog i europskog prvenstva.</p>
+      <div class="hero-btns">
+        <a href="#uclani-se" class="btn btn-red">Pridruži se klubu <Fragment set:html={arrow} /></a>
+        <a href="/dizaci/" class="btn btn-ghost">Upoznaj dizače</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <video id="hero-video" muted loop playsinline autoplay preload="none" poster={posterImg.src} width="720" height="1280"
+        data-sm="/video/hero-540.mp4" data-lg="/video/hero-720.mp4"
+        aria-label="Andrija Juginović na 15. Državnom prvenstvu za seniore"></video>
+      <div class="scrim"></div>
+      <div class="hero-cap"><div><b>Andrija Juginović</b><br>15. Državno prvenstvo · 2026.</div><div style="text-align:right"><b>662,5 kg</b><br>total</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true">
+  <div class="tick-row">
+    {[0, 1].map(() => (
+      <Fragment><span>Čučanj ✕</span><span>Potisak s klupe ✕</span><span>Mrtvo dizanje ✕</span><span>Split ✕</span><span>IPF Classic ✕</span><span>Bolest ✕</span></Fragment>
+    ))}
+  </div>
+</div>
+
+<section class="sec pb0" aria-label="Klub u brojkama">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><div class="disp stat-n">{stats.lifters}</div><div class="stat-l">natjecatelja s rezultatima na OpenIPF-u</div></div>
+      <div class="stat"><div class="disp stat-n">{stats.entries}</div><div class="stat-l">nastupa na natjecanjima od {stats.firstYear}.</div></div>
+      <div class="stat"><div class="disp stat-n">{stats.wins}<em>×</em></div><div class="stat-l">prvo mjesto u kategoriji</div></div>
+      <div class="stat"><div class="disp stat-n">{bestInt}{bestDec && <em>,{bestDec}</em>}</div><div class="stat-l">kg — najjači total u klubu</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="klub">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="kick">O klubu</div>
+      <h2 class="disp h2">Bolest nije dijagnoza. To je stanje uma.</h2>
+      <p class="lead">Powerlifting Klub Bolest je natjecateljski klub — nismo teretana. Učlanjenjem u klub možeš nastupati na powerlifting natjecanjima pod imenom Bolesti, uz ekipu koja zna kako izgleda dan na platformi. Većina nas trenira u Fitness centru Joker u Splitu.</p>
+      <div class="vals">
+        <div class="val"><div class="val-n" aria-hidden="true">01</div><div><h3>Natječi se za klub</h3><p>Nastupaj na kupovima i prvenstvima pod HPLS-om, u IPF classic kategoriji, pod imenom Bolesti.</p></div></div>
+        <div class="val"><div class="val-n" aria-hidden="true">02</div><div><h3>Iskustvo s platforme</h3><p>Dijelimo znanje o prijavama, pravilima suđenja i odabiru pokušaja — od prvog kupa do europskog prvenstva.</p></div></div>
+        <div class="val"><div class="val-n" aria-hidden="true">03</div><div><h3>Ekipa na platformi i izvan nje</h3><p>Treniramo uglavnom u Fitness centru Joker u Splitu, a na natjecanja idemo zajedno. Netko uvijek stoji iza tebe — doslovno.</p></div></div>
+      </div>
+    </div>
+    <div class="about-imgs rv">
+      <Picture src={imgA1} class="a1" alt="Dizači kluba Bolest čekaju svoj nastup" formats={['avif', 'webp']} widths={[480, 900, 1300]} sizes="(min-width: 1000px) 410px, 72vw" loading="lazy" />
+      <Picture src={imgA2} class="a2" alt="Dizač se priprema za čučanj" formats={['avif', 'webp']} widths={[420, 760, 1100]} sizes="(min-width: 1000px) 360px, 62vw" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="sec pt0" id="dizaci">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><div class="kick">Natjecatelji</div><h2 class="disp h2">Naši dizači</h2></div>
+      <a href="/dizaci/" class="btn btn-ghost">Svi profili i rezultati <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="team">
+      {team.map((l) => {
+        const img = portraitFor(l.photoFile);
+        return (
+          <a href={`/dizaci/?dizac=${l.slug}`} class="tcard rv">
+            {img ? (
+              <div class="tphoto"><Picture src={img} alt={l.name} formats={['avif', 'webp']} widths={[360, 560, 880]} sizes="(min-width: 1000px) 280px, (min-width: 720px) 45vw, 92vw" loading="lazy" /></div>
+            ) : (
+              <div class="tphoto mono-big" aria-hidden="true">{l.initials}</div>
+            )}
+            <div><div class="tname">{l.name}</div><div class="tmeta">{teamMeta(l)}</div></div>
+            <div class="tnums">
+              <div class="tnum"><small>Total</small><b>{f(l.pb.t)}</b></div>
+              <div class="tnum"><small>GL bodovi</small><b>{f(l.pb.gl)}</b></div>
+            </div>
+            <div class="tlink"><span>Pogledaj profil</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5483B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="sec pt0" id="rezultati">
+  <div class="wrap">
+    <div class="res rv">
+      <Picture src={imgRes} class="res-bg" alt="" formats={['avif', 'webp']} widths={[640, 1240, 1800]} sizes="(min-width: 1240px) 1160px, 100vw" loading="lazy" />
+      <div class="res-g">
+        <div>
+          <div class="kick">Zadnje natjecanje</div>
+          <h2 class="disp h2">{latest.name}</h2>
+          <p class="lead">{dRange(latest.date, latest.endDate)} · {latest.fed} · Classic. {latest.together}</p>
+        </div>
+        <ol class="res-list">
+          {latest.rows.map((r) => (
+            <li class="rrow">
+              <div class="rplace">{r.place}.</div>
+              <div><div class="rname">{r.name}</div><div class="rsub">{r.sub}</div></div>
+              <div class="rtot">{r.total}<small>KG TOTAL</small></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pt0" id="galerija">
+  <div class="wrap rv">
+    <div class="kick">Galerija</div>
+    <h2 class="disp h2">S platforme</h2>
+  </div>
+  <div class="gal">
+    <div class="gal-row">
+      {[0, 1].map((copy) =>
+        gallery.map(([src, alt, bw]) => (
+          <Picture src={src} alt={copy ? '' : alt} class={bw ? 'bw' : undefined} formats={['avif', 'webp']} widths={[390, 780, 1020]} sizes={galSizes} loading="lazy" aria-hidden={copy ? 'true' : undefined} />
+        ))
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="uclani-se" style="padding:0">
+  <div class="wrap">
+    <div class="join rv">
+      <Image class="join-logo" src={logo} alt="" width={460} format="webp" loading="lazy" />
+      <div class="join-col">
+        <div class="kick">Učlani se</div>
+        <h2 class="disp h2">Zaraza se širi. Pridruži se.</h2>
+        <p class="lead">Želiš nastupati na powerlifting natjecanjima pod imenom kluba Bolest? Pošalji nam poruku i javit ćemo ti se s detaljima o učlanjenju.</p>
+      </div>
+      <div class="join-col" id="prijava-box">
+        <div class="sent" id="prijava-ok" hidden tabindex="-1">
+          <div class="disp">Hvala!</div>
+          <p class="lead">Javit ćemo ti se u najkraćem roku s detaljima o učlanjenju u klub.</p>
+        </div>
+        <form class="form" id="prijava" action="/prijava.php" method="post" novalidate>
+          <div class="field"><label for="ime">Ime i prezime</label><input id="ime" name="ime" type="text" placeholder="npr. Ivan Horvat" required autocomplete="name" maxlength="120"></div>
+          <div class="field"><label for="mail">E-mail ili mobitel</label><input id="mail" name="kontakt" type="text" placeholder="ivan@email.com" required autocomplete="email" maxlength="160"></div>
+          <div class="field"><label for="isk">Natjecateljsko iskustvo</label>
+            <select id="isk" name="iskustvo">
+              <option>Treniram, ali se još nisam natjecao</option>
+              <option>Već se natječem</option>
+              <option>Tek počinjem s powerliftingom</option>
+            </select>
+          </div>
+          <div class="field"><label for="por">Poruka (nije obavezno)</label><textarea id="por" name="poruka" rows="3" placeholder="Tvoji rezultati, kategorija, pitanja…" maxlength="4000"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="web">Web stranica</label><input id="web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="t" id="form-t" value="">
+          <div class="form-err" id="prijava-err" role="alert" hidden></div>
+          <button class="submit" type="submit">Pošalji prijavu</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="kontakt">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <div class="brand"><Image src={logo} alt="" width={128} format="webp" loading="lazy" /><span class="disp">Powerlifting klub Bolest</span></div>
+        <p class="foot-about">Član Hrvatskog powerlifting saveza (HPLS). Natječemo se po pravilima IPF-a.</p>
+      </div>
+      <div><h2>Kontakt</h2><a href="mailto:bolestklub@gmail.com">bolestklub@gmail.com</a></div>
+      <div><h2>Treniramo</h2><p>Fitness centar Joker, Split</p><p>Zagreb</p></div>
+      <div><h2>Prati nas</h2><a href="https://www.instagram.com/plkbolest/" target="_blank" rel="noopener">Instagram @plkbolest</a></div>
+    </div>
+    <div class="foot-b"><span>© 2026. Powerlifting klub Bolest</span><span>Rezultati: <a href="https://www.openipf.org" target="_blank" rel="noopener">OpenIPF.org</a></span></div>
+  </div>
+</footer>
+
+<script>
+  // Burger menu
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  const mob = document.getElementById('mob-nav')!;
+  const setMenu = (open: boolean) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Zatvori izbornik' : 'Izbornik');
+    mob.hidden = !open;
+  };
+  burger.addEventListener('click', () => setMenu(mob.hidden));
+  mob.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mob.hidden) { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width: 1000px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  // Hero video: poster only for reduced motion / Save-Data / 2G; smaller encode below 1000px.
+  const video = document.getElementById('hero-video') as HTMLVideoElement;
+  const conn = (navigator as any).connection;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slow = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+  if (video && !reduced && !slow) {
+    video.muted = true;
+    video.preload = 'metadata';
+    video.src = innerWidth >= 1000 ? video.dataset.lg! : video.dataset.sm!;
+    const play = () => video.play().catch(() => {});
+    play();
+    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : video.pause())).observe(video);
+  }
+
+  // Contact form
+  const form = document.getElementById('prijava') as HTMLFormElement;
+  const ok = document.getElementById('prijava-ok')!;
+  const err = document.getElementById('prijava-err')!;
+  const tField = document.getElementById('form-t') as HTMLInputElement;
+  tField.value = String(Date.now());
+  const MAIL = 'bolestklub@gmail.com';
+  const showErr = (msg: string) => {
+    const a = document.createElement('a');
+    a.href = `mailto:${MAIL}`;
+    a.textContent = MAIL;
+    err.replaceChildren(`${msg} Možeš nam se javiti i izravno na `, a, '.');
+    err.hidden = false;
+  };
+  const validContact = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^\+?[\d\s\/().-]{6,20}$/.test(v);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const ime = form.elements.namedItem('ime') as HTMLInputElement;
+    const kontakt = form.elements.namedItem('kontakt') as HTMLInputElement;
+    [ime, kontakt].forEach((el) => el.removeAttribute('aria-invalid'));
+    const problems: string[] = [];
+    if (ime.value.trim().length < 2) { problems.push('upiši ime i prezime'); ime.setAttribute('aria-invalid', 'true'); }
+    if (!validContact(kontakt.value.trim())) { problems.push('upiši ispravan e-mail ili broj mobitela'); kontakt.setAttribute('aria-invalid', 'true'); }
+    if (problems.length) {
+      err.textContent = 'Molimo ' + problems.join(' i ') + '.';
+      err.hidden = false;
+      (form.querySelector('[aria-invalid="true"]') as HTMLElement)?.focus();
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+    btn.disabled = true;
+    btn.textContent = 'Šaljem…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Slanje nije uspjelo.');
+      form.hidden = true;
+      ok.hidden = false;
+      ok.focus();
+    } catch (x: any) {
+      showErr(x?.message && x.message !== 'Failed to fetch' ? x.message : 'Slanje nije uspjelo. Provjeri vezu i pokušaj ponovno.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Pošalji prijavu';
+    }
+  });
+  if (new URLSearchParams(location.search).get('prijava') === 'ok') { form.hidden = true; ok.hidden = false; }
+</script>
+</Base>

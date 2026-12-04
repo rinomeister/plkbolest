@@ -1,0 +1,145 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import '../styles/dizaci.css';
+import logo from '../assets/logo/bolest-logo-transparent.png';
+import { loadClub, sortLifters } from '../lib/club';
+import { dNum } from '../lib/format';
+import { renderProfile, renderRail, renderSorts, type Photos } from '../lib/dizaci';
+
+const portraits = import.meta.glob<{ default: ImageMetadata }>('../assets/lifters/*.{jpg,jpeg,png,webp}', { eager: true });
+
+const data = loadClub();
+const photos: Photos = {};
+for (const l of data.lifters) {
+  const hit = l.photoFile && Object.entries(portraits).find(([k]) => k.endsWith('/' + l.photoFile));
+  if (!hit) continue;
+  const src = hit[1].default;
+  const widths = [320, 560, 880];
+  const [avatar, avif, webp, jpg] = await Promise.all([
+    getImage({ src, widths: [52, 104, 156], format: 'webp', quality: 70 }),
+    getImage({ src, widths, format: 'avif' }),
+    getImage({ src, widths, format: 'webp' }),
+    getImage({ src, widths, format: 'jpg' }),
+  ]);
+  photos[l.id] = {
+    avatar: avatar.srcSet.attribute,
+    portrait: { avif: avif.srcSet.attribute, webp: webp.srcSet.attribute, jpg: jpg.srcSet.attribute, src: jpg.src, w: src.width, h: src.height },
+  };
+}
+
+const list = sortLifters(data.lifters, 'total');
+const sel = list[0];
+---
+<Base
+  title="Dizači — PLK Bolest"
+  description="Profili i rezultati natjecatelja Powerlifting kluba Bolest iz Splita: osobni rekordi u čučnju, potisku s klupe i mrtvom dizanju, GL bodovi, napredak i povijest natjecanja s OpenIPF-a."
+  path="/dizaci/"
+>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="PLK Bolest — naslovnica">
+      <Image src={logo} alt="" width={84} format="webp" loading="eager" />
+      <span class="disp">Bolest</span>
+    </a>
+    <a href="/" class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Naslovnica</a>
+  </div>
+</header>
+
+<main id="sadrzaj">
+  <section class="wrap head">
+    <div class="kick">Članovi kluba</div>
+    <h1 class="disp h1">Dizači</h1>
+    <p class="sub">Svaki nastup, svaki rekord i napredak naših natjecatelja. Odaberi dizača i pogledaj njegove najbolje rezultate i povijest natjecanja.</p>
+    <div class="src"><span class="dot" aria-hidden="true"></span>Podaci s OpenIPF.org · ažurirano {dNum(data.retrieved)}</div>
+  </section>
+
+  <div class="wrap">
+    <div class="sortbar" role="group" aria-label="Poredaj dizače">
+      <span>Poredaj:</span>
+      <Fragment set:html={renderSorts('total')} />
+    </div>
+    <div class="rail" id="rail" role="group" aria-label="Odaberi dizača">
+      <Fragment set:html={renderRail(list, 'total', sel.id, photos)} />
+    </div>
+    <p class="sr" id="prof-status" aria-live="polite"></p>
+    <section class="prof" id="prof" aria-labelledby="profil-ime">
+      <Fragment set:html={renderProfile(sel, 't', data.club, photos)} />
+    </section>
+    <footer class="foot"><span>© 2026. Powerlifting klub Bolest</span><span>Izvor podataka: <a href="https://www.openipf.org" target="_blank" rel="noopener">OpenIPF.org</a> — otvorena baza IPF rezultata</span></footer>
+  </div>
+</main>
+
+<script type="application/json" id="photos" set:html={JSON.stringify(photos)} />
+<script>
+  import { loadClub, sortLifters, type Metric, type SortKey } from '../lib/club';
+  import { renderChart, renderProfile, renderRail, type Photos } from '../lib/dizaci';
+
+  const data = loadClub();
+  const photos: Photos = JSON.parse(document.getElementById('photos')!.textContent || '{}');
+  const rail = document.getElementById('rail')!;
+  const prof = document.getElementById('prof')!;
+  const sortbar = document.querySelector('.sortbar')!;
+
+  const bySlug = (s: string | null) => data.lifters.find((l) => l.slug === s || l.id === s);
+  const state = { sort: 'total' as SortKey, metric: 't' as Metric, sel: sortLifters(data.lifters, 'total')[0].id };
+
+  const animateBars = () => {
+    const spans = prof.querySelectorAll<HTMLElement>('.bar span');
+    spans.forEach((s) => (s.style.width = '0'));
+    void prof.offsetWidth;
+    requestAnimationFrame(() => spans.forEach((s) => (s.style.width = s.dataset.w || '0')));
+  };
+  const lifter = () => data.lifters.find((l) => l.id === state.sel)!;
+
+  const drawRail = () => { rail.innerHTML = renderRail(sortLifters(data.lifters, state.sort), state.sort, state.sel, photos); };
+  const drawProfile = () => { prof.innerHTML = renderProfile(lifter(), state.metric, data.club, photos); animateBars(); };
+  const markPressed = (root: Element, attr: string, val: string) =>
+    root.querySelectorAll<HTMLElement>(`[${attr}]`).forEach((b) => {
+      const on = b.getAttribute(attr) === val;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+  sortbar.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-sort]');
+    if (!b) return;
+    state.sort = b.dataset.sort as SortKey;
+    markPressed(sortbar, 'data-sort', state.sort);
+    drawRail();
+  });
+
+  rail.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-id]');
+    if (!b || b.dataset.id === state.sel) return;
+    state.sel = b.dataset.id!;
+    markPressed(rail, 'data-id', state.sel);
+    drawProfile();
+    document.getElementById('prof-status')!.textContent = `Prikazan profil: ${lifter().name}`;
+    const url = new URL(location.href);
+    url.searchParams.set('dizac', lifter().slug);
+    history.replaceState(null, '', url);
+    if (prof.getBoundingClientRect().top > innerHeight * 0.85) scrollTo({ top: scrollY + prof.getBoundingClientRect().top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  prof.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-metric]');
+    if (!b) return;
+    state.metric = b.dataset.metric as Metric;
+    markPressed(prof, 'data-metric', state.metric);
+    prof.querySelector('.chart-box')!.innerHTML = renderChart(lifter().meets, state.metric);
+  });
+
+  const fromUrl = bySlug(new URLSearchParams(location.search).get('dizac'));
+  if (fromUrl && fromUrl.id !== state.sel) {
+    state.sel = fromUrl.id;
+    drawRail();
+    drawProfile();
+    // Scroll only the rail (scrollIntoView would also shift the overflow-hidden page sideways).
+    const on = rail.querySelector<HTMLElement>('.lc.on');
+    if (on && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = on.offsetLeft - rail.offsetLeft - 20;
+  } else {
+    animateBars();
+  }
+</script>
+</Base>

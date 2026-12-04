@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>PLK Bolest — Dizači</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#F4F1EC}a:hover{color:#ffffff}
+.cl{container-type:inline-size;background:#0A0A0B;color:#F4F1EC;font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100%}
+.cl *{box-sizing:border-box}
+.cl a{text-decoration:none}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+.kick{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#E5483B}
+.nav{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1E1E22}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2A2A2F;font-size:14px;font-weight:600;color:#F4F1EC;transition:border-color .2s}
+.back:hover{border-color:#F4F1EC}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+.head{padding:44px 0 28px;animation:fade .8s both}
+.h1{font-size:72px;margin:10px 0 14px}
+.sub{font-size:15px;line-height:1.6;color:#C9C6C1;max-width:560px;margin:0}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;color:#A3A3A8;padding:8px 12px;border-radius:999px;background:#131316;border:1px solid #232327}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.5)}70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+.sortbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sortbar span{font-size:13px;color:#A3A3A8;margin-right:4px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A2A2F;background:transparent;color:#C9C6C1;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.chip:hover{color:#fff;border-color:#4A4A50}
+.chip.on{background:#F4F1EC;color:#0A0A0B;border-color:#F4F1EC}
+
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.lc{flex:0 0 74%;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:18px;background:#111113;border:1px solid #232327;color:#F4F1EC;font:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.lc:hover{transform:translateY(-3px);border-color:#3A3A40}
+.lc.on{border-color:var(--red);background:#18100F}
+.lc-top{display:flex;align-items:center;gap:12px}
+.mono{width:48px;height:48px;border-radius:12px;background:#1A1A1D;border:1px solid #2C2C31;display:flex;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;font-size:19px;color:var(--red);flex:none}
+.av{width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:center 22%;flex:none;border:2px solid #2C2C31;transition:border-color .3s}
+.lc.on .av{border-color:var(--red)}
+.p-photo{height:360px;border-radius:18px;overflow:hidden;margin-bottom:22px;background:#1A1A1D}
+.p-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;animation:fade .7s both}
+.lc-name{font-weight:700;font-size:15px}
+.lc-meta{font-size:12px;color:#A3A3A8;margin-top:2px}
+.lc-row{display:flex;justify-content:space-between;align-items:baseline}
+.lc-row small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A3A3A8}
+.lc-row b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.rank{font-family:Anton,Impact,sans-serif;font-size:14px;color:#A3A3A8;margin-left:auto;align-self:flex-start}
+
+.prof{margin-top:18px;border-radius:24px;background:#0F0F11;border:1px solid #1E1E22;padding:22px 18px;animation:fade .6s both}
+.p-head{display:flex;flex-direction:column;gap:16px}
+.p-name{font-size:52px;margin:6px 0 0}
+.p-name em{font-style:normal;color:var(--red)}
+.p-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#F4F1EC;color:#0A0A0B;font-weight:700;font-size:14px;align-self:flex-start;transition:transform .2s}
+.p-link:hover{transform:translateY(-2px);color:#0A0A0B}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.fact{background:#141417;border-radius:14px;padding:12px 14px}
+.fact small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A3A3A8}
+.fact b{display:block;font-size:17px;margin-top:5px}
+
+.pbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+.pb{background:#141417;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pb.big{grid-column:1 / -1;background:var(--red)}
+.pb small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A3A3A8}
+.pb.big small{color:rgba(255,255,255,.85)}
+.pb b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.pb b i{font-style:normal;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#A3A3A8;margin-left:4px}
+.pb.big b{font-size:60px}
+.pb.big b i{color:rgba(255,255,255,.8)}
+.bar{height:4px;border-radius:4px;background:#26262A;overflow:hidden}
+.pb.big .bar{background:rgba(0,0,0,.25)}
+.bar span{display:block;height:100%;border-radius:4px;background:var(--red);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pb.big .bar span{background:#fff}
+.pb-note{font-size:11px;color:#A3A3A8}
+.pb.big .pb-note{color:rgba(255,255,255,.85)}
+
+.card{margin-top:22px;background:#141417;border-radius:18px;padding:18px}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.card-t{font-size:22px}
+.seg{display:flex;gap:4px;background:#0A0A0B;padding:4px;border-radius:999px;overflow-x:auto;max-width:100%}
+.seg button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#A3A3A8;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s}
+.seg button.on{background:var(--red);color:#fff}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .ln{stroke-dasharray:1600;animation:draw 1.6s cubic-bezier(.2,.8,.2,1) both}
+.chart circle{animation:pop .5s .6s both;transform-box:fill-box;transform-origin:center}
+.ch-sum{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#A3A3A8;margin-top:10px}
+.ch-sum b{color:#F4F1EC;font-weight:600}
+
+.hist{margin-top:22px}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:16px 0;border-top:1px solid #1E1E22}
+.m-date{font-family:Anton,Impact,sans-serif;font-size:15px;color:#A3A3A8;letter-spacing:.04em}
+.m-name{font-weight:600;font-size:15px;line-height:1.35;margin-top:4px}
+.m-meta{font-size:12px;color:#A3A3A8;margin-top:4px;line-height:1.5}
+.place{min-width:52px;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1A1A1D;font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1}
+.place small{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.1em;color:#A3A3A8;margin-top:3px}
+.place.g{background:#E8B931;color:#1A1300}.place.g small{color:#4A3A00}
+.place.s{background:#C9CDD3;color:#16181B}.place.s small{color:#44484E}
+.place.b{background:#C07A45;color:#1E0F04}.place.b small{color:#3E2410}
+.lifts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px}
+.lift{padding:6px 10px;border-radius:10px;background:#141417;font-size:12px;color:#A3A3A8}
+.lift b{color:#F4F1EC;font-weight:700;margin-left:4px}
+.lift.t{background:#2A1512}
+.lift.t b{color:#fff}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:#26262A;color:#C9C6C1;margin-left:6px;vertical-align:2px}
+.tag.eu{background:#1B2A4A;color:#C9D8FF}
+
+.foot{padding:40px 0;margin-top:40px;border-top:1px solid #1E1E22;font-size:13px;color:#A3A3A8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@container (min-width:720px){
+.wrap{padding:0 40px}
+.h1{font-size:112px}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:4px 0 14px}
+.lc{flex:none}
+.prof{padding:36px}
+.p-head{flex-direction:row;justify-content:space-between;align-items:flex-end}
+.p-top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:end}
+.p-photo{height:325px;margin:0}
+.p-name{font-size:84px}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pb.big{grid-column:auto;order:4}
+.pb.gl{order:5}
+.card{padding:26px}
+.meet{grid-template-columns:120px minmax(0,1fr) auto;align-items:center}
+.lifts{grid-column:2 / 3}
+}
+@container (min-width:1000px){
+.nav-in{height:76px}
+.head{padding:72px 0 40px}
+.h1{font-size:150px}
+.rail{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prof{padding:48px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.pb.big b{font-size:64px}
+.meet{grid-template-columns:110px minmax(0,1fr) minmax(0,auto) 56px}
+.lifts{grid-column:auto;justify-content:flex-end}
+.place{order:4}
+}
+</style>
+</helmet>
+<div class="cl" style="--red: {{accent}}">
+
+<header class="nav">
+<div class="wrap nav-in">
+<a href="home.reference.html" class="brand" aria-label="PLK Bolest — naslovnica">
+<img src="../assets/logo/bolest-logo-transparent.png" alt="" style="width: 42px; height: 40px; object-fit: contain">
+<span class="disp" style="font-size: 24px; letter-spacing: .04em">Bolest</span>
+</a>
+<a href="home.reference.html" class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Naslovnica</a>
+</div>
+</header>
+
+<section class="wrap head">
+<div class="kick">Članovi kluba</div>
+<h1 class="disp h1">Dizači</h1>
+<p class="sub">Svaki nastup, svaki rekord i napredak naših natjecatelja. Odaberi dizača i pogledaj njegove najbolje rezultate i povijest natjecanja.</p>
+<div class="src"><span class="dot"></span>Podaci s OpenIPF.org · ažurirano 4. 12. 2026.</div>
+</section>
+
+<main class="wrap">
+<div class="sortbar" role="group" aria-label="Poredaj dizače">
+<span>Poredaj:</span>
+<sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3">
+<button type="button" class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.label }}</button>
+</sc-for>
+</div>
+
+<div class="rail">
+<sc-for list="{{ rail }}" as="l" hint-placeholder-count="4">
+<button type="button" class="{{ l.cls }}" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}">
+<div class="lc-top"><img class="av" src="{{ l.photo }}" alt=""><div><div class="lc-name">{{ l.name }}</div><div class="lc-meta">{{ l.meta }}</div></div><div class="rank">#{{ l.rank }}</div></div>
+<div class="lc-row"><small>{{ l.metricLabel }}</small><b>{{ l.metric }}</b></div>
+</button>
+</sc-for>
+</div>
+
+<section class="prof" aria-live="polite">
+<div class="p-top">
+<div class="p-photo"><img src="{{ p.photo }}" alt="{{ p.first }} {{ p.last }}"></div>
+<div class="p-head">
+<div>
+<div class="kick">{{ p.division }}</div>
+<h2 class="disp p-name">{{ p.first }} <em>{{ p.last }}</em></h2>
+</div>
+<a class="p-link" href="{{ p.url }}" target="_blank" rel="noopener">OpenIPF profil <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</div>
+
+<div class="facts">
+<div class="fact"><small>Kategorija</small><b>{{ p.cls }}</b></div>
+<div class="fact"><small>Tjelesna masa</small><b>{{ p.bw }}</b></div>
+<div class="fact"><small>Natjecanja</small><b>{{ p.count }}</b></div>
+<div class="fact"><small>Medalje</small><b>{{ p.medals }}</b></div>
+</div>
+
+<div class="pbs">
+<sc-for list="{{ p.pbs }}" as="b" hint-placeholder-count="5">
+<div class="{{ b.cls }}">
+<small>{{ b.label }}</small>
+<b>{{ b.val }}<i>{{ b.unit }}</i></b>
+<div class="bar"><span style="width: {{ b.pct }}"></span></div>
+<div class="pb-note">{{ b.note }}</div>
+</div>
+</sc-for>
+</div>
+
+<div class="two">
+<div class="card">
+<div class="card-h">
+<h3 class="disp card-t">Napredak</h3>
+<div class="seg" role="group" aria-label="Disciplina na grafu">
+<sc-for list="{{ metrics }}" as="m" hint-placeholder-count="5">
+<button type="button" class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.label }}</button>
+</sc-for>
+</div>
+</div>
+<svg class="chart" viewBox="0 0 640 260" role="img" aria-label="{{ chart.aria }}">
+<sc-for list="{{ chart.grid }}" as="g" hint-placeholder-count="4">
+<line x1="0" x2="640" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#26262A" stroke-width="1"></line>
+<text x="0" y="{{ g.ty }}" fill="#8A8A90" font-size="12" font-family="Inter, sans-serif">{{ g.label }}</text>
+</sc-for>
+<path d="{{ chart.area }}" fill="{{ accent }}" fill-opacity="0.12"></path>
+<polyline class="ln" points="{{ chart.points }}" fill="none" stroke="{{ accent }}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<sc-for list="{{ chart.dots }}" as="d" hint-placeholder-count="5">
+<circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="{{ accent }}" stroke-width="3"></circle>
+<text x="{{ d.x }}" y="{{ d.ly }}" fill="#F4F1EC" font-size="13" font-weight="700" text-anchor="{{ d.anchor }}" font-family="Inter, sans-serif">{{ d.label }}</text>
+</sc-for>
+<sc-for list="{{ chart.years }}" as="y" hint-placeholder-count="4">
+<text x="{{ y.x }}" y="256" fill="#8A8A90" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">{{ y.label }}</text>
+</sc-for>
+</svg>
+<div class="ch-sum"><span>Prvi: <b>{{ chart.first }}</b></span><span>Najbolji: <b>{{ chart.best }}</b></span><span>Napredak: <b>{{ chart.gain }}</b></span></div>
+</div>
+
+<div class="card">
+<div class="card-h"><h3 class="disp card-t">Najbolji nastup</h3></div>
+<div class="m-date">{{ p.bestMeet.dateTxt }}</div>
+<div class="m-name" style="font-size: 18px">{{ p.bestMeet.comp }}</div>
+<div class="m-meta">{{ p.bestMeet.meta }}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px">
+<sc-for list="{{ p.bestMeet.lifts }}" as="x" hint-placeholder-count="4">
+<div class="fact" style="background: #0A0A0B"><small>{{ x.k }}</small><b class="disp" style="font-size: 30px; font-weight: 400">{{ x.v }}</b></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="hist">
+<div class="card-h" style="margin-top: 30px"><h3 class="disp card-t" style="font-size: 30px">Povijest natjecanja</h3><span style="font-size: 13px; color: #A3A3A8">{{ p.count }} nastupa · Č / P / M u kg</span></div>
+<sc-for list="{{ p.meets }}" as="m" hint-placeholder-count="6">
+<article class="meet">
+<div class="m-date">{{ m.dateTxt }}</div>
+<div>
+<div class="m-name">{{ m.comp }}<sc-if value="{{ m.single }}" hint-placeholder-val="{{ false }}"><span class="tag">{{ m.singleTxt }}</span></sc-if><sc-if value="{{ m.intl }}" hint-placeholder-val="{{ false }}"><span class="tag eu">EPF</span></sc-if></div>
+<div class="m-meta">{{ m.meta }}</div>
+</div>
+<div class="lifts">
+<sc-for list="{{ m.lifts }}" as="x" hint-placeholder-count="4">
+<span class="{{ x.cls }}">{{ x.k }}<b>{{ x.v }}</b></span>
+</sc-for>
+</div>
+<div class="{{ m.placeCls }}">{{ m.place }}<small>MJ.</small></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<div class="foot"><span>© 2026. Powerlifting klub Bolest</span><span>Izvor podataka: OpenIPF.org — otvorena baza IPF rezultata</span></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C33529","options":["#C33529","#E5483B","#9E1F1F"]},"$preview":{"width":1440,"height":3750}}'>
+var COMP = {
+  dp15s: '15. Državno prvenstvo za seniore',
+  dp14: '14. Državno prvenstvo u powerliftingu i bench pressu',
+  dp15j: '15. Državno prvenstvo za kadete, juniore i veterane',
+  zg4: '4. Kup grada Zagreba u powerliftingu, bench pressu i deadliftu',
+  zg3: '3. Kup grada Zagreba u powerliftingu i bench pressu',
+  zg2: '2. Kup grada Zagreba u powerliftingu i bench pressu',
+  bj1: '1. Bjelovar Record Breakers',
+  bj2: '2. Bjelovar Record Breakers',
+  bj3: '3. Bjelovar Record Breakers',
+  pit: 'Pitomača Open',
+  pc2: '2. Power Crew kup u bench pressu',
+  dp11: '11. Državno prvenstvo u powerliftingu i bench pressu',
+  dp10: 'X. Državno prvenstvo u powerliftingu i bench pressu',
+  dp9: '9. Državno prvenstvo u powerliftingu i bench pressu',
+  cib: 'Cibalae Open Cup',
+  suk: '1. Sukošan Raw kup u powerliftingu i bench pressu',
+  elu: 'ELUIR Classic Powerlifting & Bench Press',
+  epf: 'Europsko prvenstvo za juniore i kadete (classic)'
+};
+// [datum, natjecanje, mjesto, divizija, kategorija, TM, Č, P, M, total, GL, savez, država]
+var LIFTERS = [
+  { id: 'aj', photo: '../assets/lifters/andrija-juginovic.jpg', first: 'Andrija', last: 'Juginović', initials: 'AJ', url: 'https://www.openipf.org/u/andrijajuginovic',
+    pb: { s: 227.5, b: 160, d: 275, t: 662.5, gl: 75.16 },
+    meets: [
+      ['2026-11-06','dp15s',5,'Open','120+',127,227.5,160,275,662.5,75.16,'HPLS','Hrvatska'],
+      ['2026-03-07','dp15j',2,'Juniors','120',116.4,225,147.5,265,637.5,75.11,'HPLS','Hrvatska'],
+      ['2025-12-18','dp14',1,'Sub-Juniors','120+',123,205,140,260.5,605.5,69.64,'HPLS','Hrvatska'],
+      ['2025-12-18','dp14',1,'Sub-Juniors','120',116.2,null,140,null,140,59.89,'HPLS','Hrvatska'],
+      ['2025-11-28','epf',7,'Sub-Juniors','120',115.1,212.5,147.5,262.5,622.5,73.71,'EPF','Litva'],
+      ['2025-05-30','bj3',1,'Sub-Juniors','120+',125.7,210,150.5,260,620.5,70.70,'HPLS','Hrvatska']
+    ] },
+  { id: 'rz', photo: '../assets/lifters/rino-zupa.jpg', first: 'Rino', last: 'Župa', initials: 'RŽ', url: 'https://www.openipf.org/u/rinozupa',
+    pb: { s: 220, b: 140, d: 267.5, t: 607.5, gl: 80.24 },
+    meets: [
+      ['2026-11-06','dp15s',12,'Open','105',98.9,212.5,140,250,602.5,76.52,'HPLS','Hrvatska'],
+      ['2025-09-06','pit',5,'Open','105',96.1,210,135,250,595,76.61,'HPLS','Hrvatska'],
+      ['2025-09-06','pit',1,'Open','93',93,null,125,null,125,59.30,'HPLS','Hrvatska'],
+      ['2024-09-28','zg4',4,'Open','93',91.2,220,130,257.5,607.5,80.24,'HPLS','Hrvatska'],
+      ['2024-09-28','zg4',1,'Open','93',90.6,null,null,255,255,null,'HPLS','Hrvatska'],
+      ['2024-05-31','bj2',8,'Open','93',92.5,205,127.5,267.5,600,78.70,'HPLS','Hrvatska'],
+      ['2024-04-20','pc2',5,'Open','93',92.3,null,130,null,130,61.91,'HPLS','Hrvatska'],
+      ['2023-12-08','zg3',6,'Juniors','93',92.4,210,132.5,252.5,595,78.08,'HPLS','Hrvatska'],
+      ['2023-06-03','bj1',5,'Juniors','93',91,195,122.5,255,572.5,75.70,'HPLS','Hrvatska'],
+      ['2022-12-17','zg2',6,'Juniors','93',90.4,200,125,245,570,75.61,'HPLS','Hrvatska'],
+      ['2022-03-12','dp11',9,'Juniors','83',81.8,180,115,222.5,517.5,72.17,'HPLS','Hrvatska'],
+      ['2021-09-18','dp10',7,'Juniors','83',83,180,100,207.5,487.5,67.48,'HPLS','Hrvatska'],
+      ['2020-09-05','dp9',3,'Juniors','83',82.1,162.5,105,205,472.5,65.77,'HPLS','Hrvatska'],
+      ['2020-09-05','dp9',2,'Juniors','83',81,null,100,null,100,50.86,'HPLS','Hrvatska']
+    ] },
+  { id: 'rc', photo: '../assets/lifters/rino-cala.jpg', first: 'Rino', last: 'Čala', initials: 'RČ', url: 'https://www.openipf.org/u/rinocala',
+    pb: { s: 225, b: 160, d: 232.5, t: 607.5, gl: 77.04 },
+    meets: [
+      ['2026-11-06','dp15s',13,'Open','105',100,215,160,215,590,74.53,'HPLS','Hrvatska'],
+      ['2025-12-18','dp14',10,'Open','105',99.2,225,150,232.5,607.5,77.04,'HPLS','Hrvatska'],
+      ['2025-03-08','cib',4,'Open','105',98.5,null,155,null,155,71.52,'HPLS','Hrvatska'],
+      ['2024-09-28','zg4',2,'Open','93',91.5,null,142.5,null,142.5,68.15,'HPLS','Hrvatska'],
+      ['2023-09-02','suk',4,'Open','93',92.1,182.5,145,210,537.5,70.65,'HPLS','Hrvatska'],
+      ['2022-12-17','zg2',7,'Open','93',91.7,177.5,140,207.5,525,69.16,'HPLS','Hrvatska'],
+      ['2021-12-18','elu',6,'Juniors','93',86.7,172.5,110,185,467.5,63.31,'HPLS','Hrvatska']
+    ] },
+  { id: 'jl', photo: '../assets/lifters/jure-ljulj.jpg', first: 'Jure', last: 'Ljulj', initials: 'JL', url: 'https://www.openipf.org/u/jureljulj',
+    pb: { s: 200, b: 140, d: 245, t: 585, gl: 81.99 },
+    meets: [
+      ['2026-11-06','dp15s',10,'Open','83',81,200,140,245,585,81.99,'HPLS','Hrvatska'],
+      ['2025-12-18','dp14',9,'Open','83',81.6,180,137.5,240,557.5,77.84,'HPLS','Hrvatska']
+    ] }
+];
+var DIV = { 'Open': 'Seniori', 'Juniors': 'Juniori', 'Sub-Juniors': 'Kadeti' };
+var MON = ['', 'sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+function f(n) { return n == null ? '—' : String(Math.round(n * 100) / 100).replace('.', ','); }
+function dTxt(d) { var p = d.split('-'); return +p[2] + '. ' + MON[+p[1]] + ' ' + p[0] + '.'; }
+function obj(m) { return { date: m[0], comp: COMP[m[1]], place: m[2], div: m[3], cls: m[4], bw: m[5], s: m[6], b: m[7], d: m[8], t: m[9], gl: m[10], fed: m[11], country: m[12] }; }
+var CLUB = { s: 0, b: 0, d: 0, t: 0, gl: 0 };
+LIFTERS.forEach(function (l) { ['s','b','d','t','gl'].forEach(function (k) { if (l.pb[k] > CLUB[k]) CLUB[k] = l.pb[k]; }); });
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'aj', sort: 'total', metric: 't' };
+  }
+  buildChart(meets, metric, accent) {
+    var full = metric === 't' || metric === 'gl';
+    var byDate = {};
+    meets.forEach(function (m) {
+      if (full && (m.s == null || m.b == null || m.d == null)) return;
+      var v = m[metric]; if (v == null) return;
+      if (!byDate[m.date] || byDate[m.date] < v) byDate[m.date] = v;
+    });
+    var pts = Object.keys(byDate).sort().map(function (d) { return { date: d, v: byDate[d], ts: Date.parse(d) }; });
+    var W = 640, L = 36, R = 24, T = 30, B = 222;
+    if (!pts.length) return { points: '', area: '', dots: [], grid: [], years: [], aria: 'Nema podataka', first: '—', best: '—', gain: '—' };
+    var vmin = Math.min.apply(null, pts.map(function (p) { return p.v; }));
+    var vmax = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+    var span = Math.max(vmax - vmin, vmax * 0.08);
+    var lo = vmin - span * 0.18, hi = vmax + span * 0.12;
+    var t0 = pts[0].ts, t1 = pts[pts.length - 1].ts;
+    var X = function (ts) { return t1 === t0 ? (L + W - R) / 2 : L + (ts - t0) / (t1 - t0) * (W - R - L); };
+    var Y = function (v) { return B - (v - lo) / (hi - lo) * (B - T); };
+    var xy = pts.map(function (p) { return { x: Math.round(X(p.ts) * 10) / 10, y: Math.round(Y(p.v) * 10) / 10, v: p.v, date: p.date }; });
+    var best = xy.reduce(function (a, c) { return c.v > a.v ? c : a; }, xy[0]);
+    var last = xy[xy.length - 1];
+    var dots = xy.map(function (p, i) {
+      var show = p === best || p === last || i === 0;
+      var anchor = p.x > 560 ? 'end' : (p.x < 80 ? 'start' : 'middle');
+      return { x: p.x, y: p.y, r: show ? 6 : 4, fill: p === best ? accent : '#0F0F11', ly: p.y - 14, label: show ? f(p.v) : '', anchor: anchor };
+    });
+    var grid = [];
+    for (var i = 0; i < 4; i++) { var v = lo + (hi - lo) * (i + 0.5) / 4; var y = Math.round(Y(v)); grid.push({ y: y, ty: y - 5, label: String(Math.round(v)) }); }
+    var years = [], seen = {};
+    xy.forEach(function (p) { var yr = p.date.slice(0, 4); if (!seen[yr]) { seen[yr] = 1; years.push({ x: p.x, label: yr }); } });
+    var points = xy.map(function (p) { return p.x + ',' + p.y; }).join(' ');
+    var area = 'M' + xy[0].x + ',' + B + ' L' + xy.map(function (p) { return p.x + ',' + p.y; }).join(' L') + ' L' + last.x + ',' + B + ' Z';
+    var unit = metric === 'gl' ? '' : ' kg';
+    var gain = pts.length > 1 ? ((last.v - xy[0].v >= 0 ? '+' : '') + f(last.v - xy[0].v) + unit) : '—';
+    return { points: points, area: area, dots: dots, grid: grid, years: years,
+      aria: 'Graf napretka, ' + pts.length + ' natjecanja, najbolje ' + f(best.v) + unit,
+      first: f(xy[0].v) + unit, best: f(best.v) + unit, gain: gain };
+  }
+  renderVals() {
+    var self = this;
+    var accent = this.props.accent ?? '#C33529';
+    var sort = this.state.sort, metric = this.state.metric;
+    var list = LIFTERS.slice();
+    if (sort === 'total') list.sort(function (a, b) { return b.pb.t - a.pb.t || b.pb.gl - a.pb.gl; });
+    else if (sort === 'gl') list.sort(function (a, b) { return b.pb.gl - a.pb.gl; });
+    else list.sort(function (a, b) { return a.last.localeCompare(b.last, 'hr'); });
+    var rail = list.map(function (l, i) {
+      var latest = obj(l.meets[0]);
+      var on = l.id === self.state.sel;
+      return { initials: l.initials, photo: l.photo, name: l.first + ' ' + l.last, meta: latest.cls + ' kg · ' + (DIV[latest.div] || latest.div),
+        rank: i + 1, metricLabel: sort === 'gl' ? 'GL bodovi' : 'Total', metric: sort === 'gl' ? f(l.pb.gl) : f(l.pb.t) + ' kg',
+        cls: on ? 'lc on' : 'lc', on: on ? 'true' : 'false', pick: function () { self.setState({ sel: l.id }); } };
+    });
+    var sorts = [['total', 'Total'], ['gl', 'GL bodovi'], ['name', 'Abecedno']].map(function (s) {
+      return { label: s[1], cls: sort === s[0] ? 'chip on' : 'chip', on: sort === s[0] ? 'true' : 'false', pick: function () { self.setState({ sort: s[0] }); } };
+    });
+    var metrics = [['t', 'Total'], ['s', 'Čučanj'], ['b', 'Potisak'], ['d', 'Mrtvo'], ['gl', 'GL']].map(function (m) {
+      return { label: m[1], cls: metric === m[0] ? 'on' : '', on: metric === m[0] ? 'true' : 'false', pick: function () { self.setState({ metric: m[0] }); } };
+    });
+    var L = LIFTERS.filter(function (l) { return l.id === self.state.sel; })[0] || LIFTERS[0];
+    var ms = L.meets.map(obj);
+    var latest = ms[0];
+    var medals = ms.filter(function (m) { return m.place <= 3; }).length;
+    var pbDef = [['s', 'Čučanj', 'kg', 'pb'], ['b', 'Potisak s klupe', 'kg', 'pb'], ['d', 'Mrtvo dizanje', 'kg', 'pb'], ['t', 'Total', 'kg', 'pb big'], ['gl', 'GL bodovi', '', 'pb gl']];
+    var pbs = pbDef.map(function (d) {
+      var v = L.pb[d[0]], top = CLUB[d[0]];
+      return { label: d[1], val: f(v), unit: d[2], cls: d[3], pct: Math.round(v / top * 100) + '%',
+        note: v >= top ? 'Najbolji u klubu' : Math.round(v / top * 100) + '% klupskog maksimuma' };
+    });
+    var fullMeets = ms.filter(function (m) { return m.s != null && m.b != null && m.d != null && m.gl != null; });
+    var bm = fullMeets.reduce(function (a, c) { return c.gl > a.gl ? c : a; }, fullMeets[0]);
+    var meetMeta = function (m) { return (DIV[m.div] || m.div) + ' · ' + m.cls + ' kg · TM ' + f(m.bw) + ' kg · ' + m.fed + ', ' + m.country; };
+    var meets = ms.map(function (m) {
+      var single = m.s == null || m.d == null || m.b == null;
+      var lifts = [];
+      if (m.s != null) lifts.push({ k: 'Č', v: f(m.s), cls: 'lift' });
+      if (m.b != null) lifts.push({ k: 'P', v: f(m.b), cls: 'lift' });
+      if (m.d != null) lifts.push({ k: 'M', v: f(m.d), cls: 'lift' });
+      if (!single) lifts.push({ k: 'Total', v: f(m.t), cls: 'lift t' });
+      if (m.gl != null) lifts.push({ k: 'GL', v: f(m.gl), cls: 'lift' });
+      return { dateTxt: dTxt(m.date), comp: m.comp, meta: meetMeta(m), lifts: lifts, place: m.place,
+        placeCls: 'place' + (m.place === 1 ? ' g' : m.place === 2 ? ' s' : m.place === 3 ? ' b' : ''),
+        single: single, singleTxt: m.s == null && m.d == null ? 'Potisak' : 'Mrtvo', intl: m.fed === 'EPF' };
+    });
+    var p = {
+      first: L.first, last: L.last, url: L.url, photo: L.photo,
+      division: (DIV[latest.div] || latest.div) + ' · IPF Classic',
+      cls: latest.cls + ' kg', bw: f(latest.bw) + ' kg', count: ms.length, medals: medals,
+      pbs: pbs, meets: meets,
+      bestMeet: { dateTxt: dTxt(bm.date), comp: bm.comp, meta: bm.place + '. mjesto · ' + meetMeta(bm),
+        lifts: [{ k: 'Čučanj', v: f(bm.s) }, { k: 'Potisak', v: f(bm.b) }, { k: 'Mrtvo', v: f(bm.d) }, { k: 'GL bodovi', v: f(bm.gl) }] }
+    };
+    return { accent: accent, sorts: sorts, rail: rail, metrics: metrics, p: p, chart: this.buildChart(ms, metric, accent) };
+  }
+}
+</script>
+</body>
+</html>

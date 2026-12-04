@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prijava.php
+
+Sitemap: https://plkbolest.hr/sitemap.xml

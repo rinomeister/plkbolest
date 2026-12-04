@@ -1,0 +1,4 @@
+{
+  "_readme": "OpenIPF slugovi članova kluba (https://www.openipf.org/u/<slug>). Za novog dizača dodaj slug ovdje i portret 880x1100 u src/assets/lifters/<ime-prezime>.jpg, pa pokreni `npm run update-data`.",
+  "lifters": ["rinozupa", "rinocala", "jureljulj", "andrijajuginovic"]
+}

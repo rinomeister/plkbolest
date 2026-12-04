@@ -1,0 +1,19 @@
+{
+  "name": "plk-bolest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "update-data": "node scripts/update-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "yauzl": "^3.4.0"
+  }
+}
