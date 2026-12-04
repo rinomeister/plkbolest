@@ -88,8 +88,8 @@ export default {
     const sent = new Date().toLocaleString('hr-HR', { timeZone: 'Europe/Zagreb', dateStyle: 'short', timeStyle: 'short' });
     const body = 'Nova prijava s web stranice PLK Bolest\n'
       + '======================================\n\n'
-      + `Ime i prezime:          ${ime}\n`
-      + `E-mail ili mobitel:     ${kontakt}\n`
+      + `Ime i prezime:           ${ime}\n`
+      + `E-mail ili mobitel:      ${kontakt}\n`
       + `Natjecateljsko iskustvo: ${iskustvo}\n\n`
       + `Poruka:\n${poruka || '(bez poruke)'}\n\n`
       + `--\nPoslano: ${sent}\n`;
